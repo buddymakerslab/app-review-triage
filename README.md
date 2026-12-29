@@ -4,6 +4,10 @@ Which 1- and 2-star reviews still have a blank developer reply? Use a CSV to bui
 
 **[Open in Google Colab](https://colab.research.google.com/github/buddymakerslab/app-review-triage/blob/main/triage.ipynb)** · [Read the notebook on GitHub](triage.ipynb)
 
+## Just need the reviews?
+
+[App Store reviews to CSV](https://buddymakerslab.github.io/app-review-triage/) runs in your browser and needs no account. It stops at the newest 500 per country, because Apple's public feed does. The code is `index.html`, `app.js` and `reviews.js` in this repo. Its CSV has no `replyText` column, so the notebook below won't read it as is.
+
 ## Try the demo
 
 Run the first two code cells. No API key or install is needed in Colab. The five fictional records include a repeat ID and an invalid rating. Expect three valid reviews, two low ratings and one item to check:

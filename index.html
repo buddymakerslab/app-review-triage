@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://itunes.apple.com; img-src 'self' data: https://*.mzstatic.com; script-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>App Store reviews to CSV (free, no sign-up)</title>
+<meta name="description" content="Download the newest 500 App Store reviews of any app, per country, as CSV or JSON. Runs in your browser. No account.">
+<link rel="canonical" href="https://buddymakerslab.github.io/app-review-triage/">
+<meta property="og:title" content="App Store reviews to CSV">
+<meta property="og:description" content="Pick an app and a country, get the newest 500 reviews as a file. No account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://buddymakerslab.github.io/app-review-triage/">
+<style>
+* { box-sizing: border-box }
+body { margin: 0; background: #f5f4ee; color: #102638; font: 1rem/1.55 system-ui, sans-serif }
+main { max-width: 66rem; margin: auto; padding: clamp(1rem, 5vw, 4rem) 1rem }
+h1, h2, h3 { font-family: Georgia, serif; line-height: 1.15 }
+h1 { font-size: clamp(2.25rem, 5vw, 3.8rem); font-weight: normal; margin: 0 0 .8rem }
+.lead { max-width: 40rem; margin: 0 0 1.5rem }
+form, .controls { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem }
+label { display: grid; gap: .3rem; font-weight: 600; max-width: 100% }
+label input, label select { font-weight: 400; height: 2.8rem }
+.wide { flex: 1 1 18rem; min-width: 0 }
+button, input, select { font: inherit; padding: .55rem .8rem; border: 1px solid #62736e; border-radius: .35rem; max-width: 100%; color: inherit; background: white }
+button { cursor: pointer }
+.primary { background: #006453; color: white; border-color: #006453 }
+:focus-visible { outline: 3px solid #0958a0; outline-offset: 3px }
+a { color: #006453 }
+#status { min-height: 1.55em }
+section, footer { margin-top: 2rem; border-top: 1px solid #acb7af; padding-top: .25rem }
+.scroll { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; background: white }
+th, td { padding: .6rem; border-bottom: 1px solid #c3cbc6; text-align: left; vertical-align: top }
+td { overflow-wrap: anywhere; min-width: 7rem }
+td:nth-child(1), td:nth-child(2), td:nth-child(3) { min-width: 0; white-space: nowrap }
+td:nth-child(5) { min-width: 18rem; white-space: pre-wrap }
+li { margin: .45rem 0 }
+</style>
+<script type="module" src="./app.js"></script>
+</head>
+<body><main>
+<h1>App Store reviews to CSV</h1>
+<p class="lead">Pick an app and a country. You get its newest reviews, up to 500, as a file you can open in Excel or Sheets. No account.</p>
+<form id="search">
+<label class="wide">App name, App Store link or ID<input id="app" required autocomplete="off" placeholder="e.g. Spotify"></label>
+<label>Country<select id="country"></select></label>
+<button class="primary" id="submit">Find reviews</button>
+<button type="button" id="stop" hidden>Stop</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<ul id="choices" aria-label="Matching apps"></ul>
+<section id="results" hidden>
+<h2 id="result-title">Reviews</h2>
+<p id="summary"></p><p id="counts"></p>
+<div class="controls">
+<label>Stars<select id="rating"><option value="">All stars</option></select></label>
+<label class="wide">Keyword in title or text<input type="search" id="keyword"></label>
+<button class="primary" id="csv">Download CSV</button><button id="json">Download JSON</button>
+</div>
+<p id="matches" aria-live="polite"></p>
+<div class="scroll" role="region" tabindex="0" aria-label="Review preview"><table><thead><tr id="headers"></tr></thead><tbody id="preview"></tbody></table></div>
+</section>
+<footer>
+<p>500 per country is where Apple's public feed stops. On a bad day it also sends blank pages, and when that happens the page tells you which ones are missing. The feed doesn't carry developer replies.</p>
+<p>Your browser asks Apple directly, so we never see which app you looked up. Reviewer names are dropped before you see the table.</p>
+<h2>When 500 isn't enough</h2>
+<p>We also make two paid scrapers on Apify. They cost $0.10 per 1,000 reviews and need an Apify account. The <a href="https://apify.com/buddy4u/app-store-reviews-scraper?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=app_store_csv">App Store one</a> goes past 500, includes developer replies and can run on a schedule. There is one for <a href="https://apify.com/buddy4u/google-play-reviews-scraper?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=app_store_csv">Google Play</a> too.</p>
+<p>Something broken? <a href="https://github.com/buddymakerslab/app-review-triage/issues">Tell us on GitHub</a>. Made by Buddy Makers Lab, not affiliated with Apple.</p>
+</footer>
+</main></body></html>
