@@ -60,13 +60,14 @@ function showResults(app, reviews) {
     el('keyword').value = '';
     el('rating').value = '';
     renderPreview();
+    el('older').hidden = rows.length < 500;
     el('results').hidden = false;
 }
 
 async function loadReviews(app, signal) {
     const result = await collectReviews(app, { signal, onProgress: ({ page, last, count }) =>
         status(`Page ${page} of ${last}, ${reviewCount(count)} so far`) });
-    status(resultMessage(result));
+    status(resultMessage(result, app.ratings));
     if (result.rows.length || result.answered) showResults(app, result.rows);
 }
 

@@ -54,6 +54,7 @@ li { margin: .45rem 0 }
 <section id="results" hidden>
 <h2 id="result-title">Reviews</h2>
 <p id="summary"></p><p id="counts"></p>
+<p id="older" hidden>Apple's feed stops at 500. <a href="#more">How to get older reviews</a></p>
 <div class="controls">
 <label>Stars<select id="rating"><option value="">All stars</option></select></label>
 <label class="wide">Keyword in title or text<input type="search" id="keyword"></label>
@@ -65,8 +66,8 @@ li { margin: .45rem 0 }
 <footer>
 <p>500 per country is where Apple's public feed stops. On a bad day it also sends blank pages, and when that happens the page tells you which ones are missing. The feed doesn't carry developer replies.</p>
 <p>Your browser asks Apple directly, so we never see which app you looked up. Reviewer names are dropped before you see the table.</p>
-<h2>When 500 isn't enough</h2>
-<p>We also make two paid scrapers on Apify. They cost $0.10 per 1,000 reviews and need an Apify account. The <a href="https://apify.com/buddy4u/app-store-reviews-scraper?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=app_store_csv">App Store one</a> goes past 500, includes developer replies and can run on a schedule. There is one for <a href="https://apify.com/buddy4u/google-play-reviews-scraper?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=app_store_csv">Google Play</a> too.</p>
+<h2 id="more">When 500 isn't enough</h2>
+<p>We also make two paid scrapers on Apify. They cost $0.10 per 1,000 reviews and need an Apify account. The <a href="https://apify.com/buddy4u/app-store-reviews-scraper?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=app_store_csv">App Store one</a> goes past 500, includes developer replies and can run on a schedule. It reads a different list from Apple, so it usually still works when this feed is blank. There is one for <a href="https://apify.com/buddy4u/google-play-reviews-scraper?utm_source=github_pages&amp;utm_medium=free_tool&amp;utm_campaign=app_store_csv">Google Play</a> too.</p>
 <p>Something broken? <a href="https://github.com/buddymakerslab/app-review-triage/issues">Tell us on GitHub</a>. Made by Buddy Makers Lab, not affiliated with Apple.</p>
 </footer>
 </main></body></html>

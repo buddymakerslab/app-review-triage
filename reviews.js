@@ -53,7 +53,7 @@ export function findApps(input, country, options) {
         : { id: input.appId, country, entity: 'software' });
     return readApple(() => url, ({ results }) => results
         .filter((app) => input.term || String(app.trackId) === input.appId)
-        .map((app) => ({ appId: String(app.trackId), appName: app.trackName, developer: app.artistName, country })), options);
+        .map((app) => ({ appId: String(app.trackId), appName: app.trackName, developer: app.artistName, country, ratings: app.userRatingCount })), options);
 }
 
 function parsePage({ feed }, { appId, appName, country }) {
@@ -102,8 +102,8 @@ export async function collectReviews(app, { fetchImpl, sleep = pause, signal, on
             }
             if (!result) {
                 blankPages.push(page);
-                // Measured 2026-12-29: an app with no reviews in a country gets the same blank feed as a feed
-                // that is down. Two blank pages at the start is enough to stop asking.
+                // An app with no reviews in a country gets the same blank feed as a feed that is down, so
+                // resultMessage goes by the rating count instead. Two blank pages at the start is enough to stop asking.
                 if (!answered && blankPages.length === 2) break;
                 continue;
             }
@@ -123,10 +123,12 @@ export async function collectReviews(app, { fetchImpl, sleep = pause, signal, on
 
 export const reviewCount = (n) => `${n} review${n === 1 ? '' : 's'}`;
 
-export function resultMessage({ rows, blankPages, failedPages, answered, stopped }) {
+export function resultMessage({ rows, blankPages, failedPages, answered, stopped }, ratings) {
     const messages = [];
     if (stopped) messages.push(`Stopped. Kept ${reviewCount(rows.length)}.`);
     else if (!answered && blankPages.length) {
+        if (ratings === 0) return 'Nobody has rated this app in this country yet, so there are no reviews to download. Try another country.';
+        if (ratings > 0) return "Apple's review feed is sending empty pages right now. This app does have ratings here, so please try again later.";
         return "Apple sent back an empty feed. Either nobody has written a review in this country, or the feed is having a bad moment. Try another country, or this one again in a few minutes.";
     } else if (!answered) messages.push("Apple's feed isn't answering right now. Please try again in a few minutes.");
     else if (!rows.length && !blankPages.length && !failedPages.length) messages.push('No reviews in this country.');
